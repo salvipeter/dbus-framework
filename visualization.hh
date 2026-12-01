@@ -16,7 +16,7 @@
 
 #include "base-mesh.hh"
 
-enum class VisType { PLAIN, MEAN, SLICING, ISOPHOTES };
+enum class VisType { PLAIN, MEAN, SLICING, ISOPHOTES, CONTOURS };
 
 struct Visualization {
   Visualization();
@@ -27,6 +27,9 @@ struct Visualization {
 
   // Mean curvature
   double mean_min, mean_max, cutoff_ratio;
+
+  // Contours
+  size_t contours = 20;
 
   // Slicing
   Vector slicing_dir;

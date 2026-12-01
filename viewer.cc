@@ -16,6 +16,10 @@ Viewer::~Viewer() {
   glDeleteTextures(1, &vis.slicing_texture);
 }
 
+Visualization Viewer::getVisualization() const {
+  return vis;
+}
+
 double Viewer::getCutoffRatio() const {
   return vis.cutoff_ratio;
 }
@@ -203,13 +207,17 @@ void Viewer::postSelection(const QPoint &p) {
   axes.selected_axis = -1;
 }
 
+void Viewer::refresh() {
+  for (auto o : objects)
+    o->reload();
+  update();
+}
+
 void Viewer::keyPressEvent(QKeyEvent *e) {
   if (e->modifiers() == Qt::NoModifier)
     switch (e->key()) {
     case Qt::Key_R:
-      for (auto o : objects)
-        o->reload();
-      update();
+      refresh();
       break;
     case Qt::Key_O:
       if (camera()->type() == qglviewer::Camera::PERSPECTIVE)
@@ -240,6 +248,9 @@ void Viewer::keyPressEvent(QKeyEvent *e) {
       vis.current_isophote_texture = vis.environment_texture;
       update();
       break;
+    case Qt::Key_J:
+      vis.type = VisType::CONTOURS;
+      update();
     case Qt::Key_C:
       vis.show_control_points = !vis.show_control_points;
       update();
@@ -276,11 +287,17 @@ void Viewer::keyPressEvent(QKeyEvent *e) {
   else if (e->modifiers() == Qt::KeypadModifier)
     switch (e->key()) {
     case Qt::Key_Plus:
-      vis.slicing_scaling *= 2;
+      if (vis.type == VisType::SLICING)
+        vis.slicing_scaling *= 2;
+      else if (vis.type == VisType::CONTOURS)
+        vis.contours *= 2;
       update();
       break;
     case Qt::Key_Minus:
-      vis.slicing_scaling /= 2;
+      if (vis.type == VisType::SLICING)
+        vis.slicing_scaling /= 2;
+      else if (vis.type == VisType::CONTOURS && vis.contours != 5)
+        vis.contours /= 2;
       update();
       break;
     case Qt::Key_Asterisk:

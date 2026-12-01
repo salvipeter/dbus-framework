@@ -8,7 +8,7 @@ set(OpenGL_GL_PREFERENCE LEGACY)
 
 find_package(OpenGL REQUIRED)
 find_package(OpenMesh REQUIRED)
-find_package(Qt6 REQUIRED COMPONENTS Core OpenGL OpenGLWidgets Widgets Xml)
+find_package(Qt6 REQUIRED COMPONENTS Core DBus OpenGL OpenGLWidgets Widgets Xml)
 find_package(QGLViewer REQUIRED)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -73,6 +73,7 @@ target_link_libraries(geo-framework PUBLIC
   ${OPENGL_LIBRARIES}
   ${OPENMESH_LIBRARIES}
   Qt6::Core
+  Qt6::DBus
   Qt6::OpenGL
   Qt6::OpenGLWidgets
   Qt6::Widgets

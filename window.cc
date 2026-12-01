@@ -1,5 +1,7 @@
 #include <memory>
 
+#include <QDBusConnection>
+
 #include <QtWidgets>
 
 #include "window.hh"
@@ -56,6 +58,32 @@ Window::Window(QApplication *parent) :
   visMenu->addAction(cutoffAction);
   visMenu->addAction(rangeAction);
   visMenu->addAction(slicingAction);
+
+  QDBusConnection bus = QDBusConnection::sessionBus();
+  bus.connect(
+              {},
+              "/org/salvipeter/GeoFramework",
+              "org.salvipeter.GeoFramework",
+              "Refresh",
+              viewer,
+              SLOT(refresh())
+             );
+
+  bus.connect(
+              {},
+              "/org/salvipeter/GeoFramework",
+              "org.salvipeter.GeoFramework",
+              "Contours",
+              this,
+              SLOT(openContours(QString))
+             );
+}
+
+void Window::openContours(QString filename) {
+  if (viewer->getVisualization().type == VisType::CONTOURS) {
+    viewer->deleteObjects();
+    viewer->open(filename.toUtf8().data());
+  }
 }
 
 void Window::open(bool clear_others) {

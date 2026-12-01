@@ -14,6 +14,7 @@ public:
   explicit Window(QApplication *parent);
 
 private slots:
+  void openContours(QString filename);
   void open(bool clear_others);
   void setCutoff();
   void setRange();

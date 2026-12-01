@@ -10,6 +10,7 @@ public:
   explicit Viewer(QWidget *parent);
   ~Viewer();
 
+  Visualization getVisualization() const;
   double getCutoffRatio() const;
   void setCutoffRatio(double ratio);
   double getMeanMin() const;
@@ -22,6 +23,9 @@ public:
   void setSlicingScaling(double scaling);
   void deleteObjects();
   bool open(std::string filename);
+
+public slots:
+  void refresh();
 
 signals:
   void startComputation(QString message);
